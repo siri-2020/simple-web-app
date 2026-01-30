@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Function plotter</title>
+</head>
+<body>
+    <h1>Function Plotter</h1>
+    <form>
+        <label>Describe the function you want to plot:<br>
+            <input type="text" name="user_request" value="{{ user_request }}" placeholder="Plot me a sine wave" size="50">
+        </label><br><br>
+
+        <label>a: <input type="number" name="a" value="{{ a }}" step="any"></label>
+        <label>b: <input type="number" name="b" value="{{ b }}" step="any"></label><br><br>
+
+        <label>Color:
+            <select name="color">
+                <option value="red" {% if color == 'red' %}selected{% endif %}>Red</option>
+                <option value="blue" {% if color == 'blue' %}selected{% endif %}>Blue</option>
+                <option value="black" {% if color == 'black' %}selected{% endif %}>Black</option>
+                <option value="green" {% if color == 'green' %}selected{% endif %}>Green</option>
+            </select>
+        </label><br><br>
+
+        <button type="submit">Make a plot</button>
+    </form>
+
+    {% if error_message %}
+    <p style="color: red;">{{ error_message }}</p>
+    {% endif %}
+
+    {% if generated_expr %}
+    <p><strong>Generated expression:</strong> <code>{{ generated_expr }}</code></p>
+    {% endif %}
+
+    {% if plot_file %}
+    <img src="{{ url_for('static', filename=plot_file) }}" alt="Plot" width="600">
+    {% endif %}
+</body>
+</html>
